@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WebOS 2.0 Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  
+  <div class="desktop" id="desktop">
+    
+    
+    <div class="desktop-grid">
+      <div class="app-icon" onclick="openWindow('terminal')">
+        <div class="icon-box gradient-purple"><i data-lucide="terminal"></i></div>
+        <span>Terminal</span>
+      </div>
+
+      <div class="app-icon" onclick="openWindow('files')">
+        <div class="icon-box gradient-blue"><i data-lucide="folder-git-2"></i></div>
+        <span>Explorer</span>
+      </div>
+
+      <div class="app-icon" onclick="openWindow('editor')">
+        <div class="icon-box gradient-emerald"><i data-lucide="file-code-2"></i></div>
+        <span>Code Editor</span>
+      </div>
+
+      <div class="app-icon" onclick="openWindow('calculator')">
+        <div class="icon-box gradient-amber"><i data-lucide="calculator"></i></div>
+        <span>Calculator</span>
+      </div>
+
+      <div class="app-icon" onclick="openWindow('browser')">
+        <div class="icon-box gradient-cyan"><i data-lucide="globe"></i></div>
+        <span>Web Browser</span>
+      </div>
+
+      <div class="app-icon" onclick="openWindow('settings')">
+        <div class="icon-box gradient-slate"><i data-lucide="settings"></i></div>
+        <span>Settings</span>
+      </div>
+    </div>
+
+    
+    <div class="window" id="win-terminal">
+      <div class="title-bar">
+        <div class="win-title"><i data-lucide="terminal" class="win-icon"></i> Terminal — zsh</div>
+        <div class="win-controls">
+          <button class="win-btn min" onclick="minimizeWindow('terminal')"><i data-lucide="minus"></i></button>
+          <button class="win-btn max" onclick="toggleMaximize('terminal')"><i data-lucide="square"></i></button>
+          <button class="win-btn close" onclick="closeWindow('terminal')"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <div class="win-content terminal-body" onclick="document.getElementById('term-input').focus()">
+        <div id="term-output">
+          <p class="term-welcome">WebOS 2.0.0-release (x86_64-web-browser)</p>
+          <p class="term-help">Type <span class="accent">help</span> to view available system commands.</p>
+        </div>
+        <div class="term-line">
+          <span class="prompt">user@webos:~$</span>
+          <input type="text" id="term-input" autocomplete="off" spellcheck="false" />
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="window" id="win-files">
+      <div class="title-bar">
+        <div class="win-title"><i data-lucide="folder-git-2" class="win-icon"></i> File Explorer</div>
+        <div class="win-controls">
+          <button class="win-btn min" onclick="minimizeWindow('files')"><i data-lucide="minus"></i></button>
+          <button class="win-btn max" onclick="toggleMaximize('files')"><i data-lucide="square"></i></button>
+          <button class="win-btn close" onclick="closeWindow('files')"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <div class="win-content explorer-layout">
+        <div class="sidebar">
+          <div class="nav-item active"><i data-lucide="hard-drive"></i> System Root</div>
+          <div class="nav-item"><i data-lucide="folder"></i> Documents</div>
+          <div class="nav-item"><i data-lucide="image"></i> Pictures</div>
+          <div class="nav-item"><i data-lucide="download"></i> Downloads</div>
+        </div>
+        <div class="files-view">
+          <div class="file-card"><i data-lucide="folder" class="f-icon dir"></i><span>Projects</span></div>
+          <div class="file-card"><i data-lucide="file-code" class="f-icon"></i><span>app.js</span></div>
+          <div class="file-card"><i data-lucide="file-text" class="f-icon"></i><span>notes.txt</span></div>
+          <div class="file-card"><i data-lucide="image" class="f-icon img"></i><span>wallpaper.png</span></div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="window" id="win-editor">
+      <div class="title-bar">
+        <div class="win-title"><i data-lucide="file-code-2" class="win-icon"></i> Code Editor — main.js</div>
+        <div class="win-controls">
+          <button class="win-btn min" onclick="minimizeWindow('editor')"><i data-lucide="minus"></i></button>
+          <button class="win-btn max" onclick="toggleMaximize('editor')"><i data-lucide="square"></i></button>
+          <button class="win-btn close" onclick="closeWindow('editor')"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <div class="win-content editor-body">
+        <textarea id="code-area" spellcheck="false">// Welcome to WebOS Code Editor
+const system = {
+  name: "WebOS Pro",
+  version: "2.0.0",
+  status: "Operational"
+};
+
+function boot() {
+  console.log(`Booting ${system.name}...`);
+}
+
+boot();</textarea>
+      </div>
+    </div>
+
+    
+    <div class="window" id="win-calculator">
+      <div class="title-bar">
+        <div class="win-title"><i data-lucide="calculator" class="win-icon"></i> Calculator</div>
+        <div class="win-controls">
+          <button class="win-btn min" onclick="minimizeWindow('calculator')"><i data-lucide="minus"></i></button>
+          <button class="win-btn close" onclick="closeWindow('calculator')"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <div class="win-content calc-body">
+        <div class="calc-display" id="calc-display">0</div>
+        <div class="calc-grid">
+          <button class="c-btn op" onclick="calcClear()">C</button>
+          <button class="c-btn op" onclick="calcOp('/')">/</button>
+          <button class="c-btn op" onclick="calcOp('*')">*</button>
+          <button class="c-btn op" onclick="calcOp('-')">-</button>
+          <button class="c-btn" onclick="calcNum('7')">7</button>
+          <button class="c-btn" onclick="calcNum('8')">8</button>
+          <button class="c-btn" onclick="calcNum('9')">9</button>
+          <button class="c-btn op" onclick="calcOp('+')">+</button>
+          <button class="c-btn" onclick="calcNum('4')">4</button>
+          <button class="c-btn" onclick="calcNum('5')">5</button>
+          <button class="c-btn" onclick="calcNum('6')">6</button>
+          <button class="c-btn equals" onclick="calcEqual()">=</button>
+          <button class="c-btn" onclick="calcNum('1')">1</button>
+          <button class="c-btn" onclick="calcNum('2')">2</button>
+          <button class="c-btn" onclick="calcNum('3')">3</button>
+          <button class="c-btn zero" onclick="calcNum('0')">0</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="window" id="win-settings">
+      <div class="title-bar">
+        <div class="win-title"><i data-lucide="settings" class="win-icon"></i> System Settings</div>
+        <div class="win-controls">
+          <button class="win-btn min" onclick="minimizeWindow('settings')"><i data-lucide="minus"></i></button>
+          <button class="win-btn close" onclick="closeWindow('settings')"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <div class="win-content settings-body">
+        <h3>Desktop Theme & Backdrop</h3>
+        <p class="sub">Select a background wallpaper style:</p>
+        <div class="theme-options">
+          <button class="theme-card t1" onclick="setBg('gradient-space')">Deep Space</button>
+          <button class="theme-card t2" onclick="setBg('gradient-sunset')">Cyber Sunset</button>
+          <button class="theme-card t3" onclick="setBg('gradient-emerald')">Emerald Forest</button>
+          <button class="theme-card t4" onclick="setBg('gradient-dark')">Pure Obsidian</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="window" id="win-browser">
+      <div class="title-bar">
+        <div class="win-title"><i data-lucide="globe" class="win-icon"></i> Web Browser</div>
+        <div class="win-controls">
+          <button class="win-btn min" onclick="minimizeWindow('browser')"><i data-lucide="minus"></i></button>
+          <button class="win-btn max" onclick="toggleMaximize('browser')"><i data-lucide="square"></i></button>
+          <button class="win-btn close" onclick="closeWindow('browser')"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <div class="win-content browser-body">
+        <div class="browser-nav">
+          <i data-lucide="arrow-left" class="nav-icon"></i>
+          <i data-lucide="arrow-right" class="nav-icon"></i>
+          <i data-lucide="rotate-cw" class="nav-icon"></i>
+          <input type="text" class="url-bar" value="https://webos.internal/welcome" readonly />
+        </div>
+        <div class="browser-frame">
+          <i data-lucide="cpu" class="hero-b-icon"></i>
+          <h2>Welcome to WebOS NetSearch</h2>
+          <p>A sandboxed simulated web engine powered by Lucide & HTML5.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  
+  <div class="start-menu" id="start-menu">
+    <div class="start-header">
+      <div class="user-avatar"><i data-lucide="user"></i></div>
+      <div class="user-info">
+        <strong>Administrator</strong>
+        <span>webos-root@system</span>
+      </div>
+    </div>
+    <div class="start-search">
+      <i data-lucide="search"></i>
+      <input type="text" placeholder="Type here to search apps..." />
+    </div>
+    <div class="start-apps-list">
+      <div class="start-item" onclick="openWindow('terminal'); toggleStartMenu();"><i data-lucide="terminal"></i> Terminal</div>
+      <div class="start-item" onclick="openWindow('files'); toggleStartMenu();"><i data-lucide="folder-git-2"></i> File Explorer</div>
+      <div class="start-item" onclick="openWindow('editor'); toggleStartMenu();"><i data-lucide="file-code-2"></i> Code Editor</div>
+      <div class="start-item" onclick="openWindow('calculator'); toggleStartMenu();"><i data-lucide="calculator"></i> Calculator</div>
+      <div class="start-item" onclick="openWindow('browser'); toggleStartMenu();"><i data-lucide="globe"></i> Web Browser</div>
+      <div class="start-item" onclick="openWindow('settings'); toggleStartMenu();"><i data-lucide="settings"></i> Settings</div>
+    </div>
+  </div>
+
+  
+  <div class="taskbar">
+    <div class="taskbar-left">
+      <button class="start-trigger" id="start-btn" onclick="toggleStartMenu()">
+        <i data-lucide="layout-grid"></i>
+        <span>Start</span>
+      </button>
+      <div class="taskbar-apps" id="taskbar-apps"></div>
+    </div>
+
+    <div class="taskbar-right">
+      <i data-lucide="wifi" class="tray-icon"></i>
+      <i data-lucide="volume-2" class="tray-icon"></i>
+      <i data-lucide="battery-charging" class="tray-icon"></i>
+      <div class="clock-display" id="clock">12:00 PM</div>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
