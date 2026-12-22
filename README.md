@@ -1,5 +1,7 @@
 # WebOS 2.0 Pro
 
+![WebOS desktop with the terminal and calculator open](docs/screenshot.png)
+
 > [!NOTE]
 > hey guys, so i wanted to share this project i put together called webos 2.0 pro. basically, it is a full desktop environment simulated right inside the browser, and i managed to build the whole thing from scratch in a frantic three-hour coding sprint.
 
@@ -36,3 +38,4 @@ building a whole desktop os from scratch in three hours meant sticking to a stri
 - [x] **hour 1:** knocked out the core css layout, custom properties, the desktop grid, taskbar, and the flat dark-mode ui styling.
 - [x] **hour 2:** wrote the javascript window engine. handling pointer-based dragging, min/max states, and click-to-front z-index stacking synced with the taskbar.
 - [x] **hour 3:** brought the apps to life. wrote the terminal command logic, the calculator math parser, the theme switcher, and hooked up the live clock.
+

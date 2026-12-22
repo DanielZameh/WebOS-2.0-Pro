@@ -113,7 +113,10 @@ termInput.addEventListener('keydown', e => {
   if (e.key === 'Enter') {
     const cmd = termInput.value.trim().toLowerCase();
     const line = document.createElement('p');
-    line.innerHTML = `<span class="prompt">user@webos:~$</span> ${termInput.value}`;
+    const prompt = document.createElement('span');
+    prompt.className = 'prompt';
+    prompt.textContent = 'user@webos:~$';
+    line.append(prompt, ` ${termInput.value}`);
     termOutput.appendChild(line);
     
     let res = document.createElement('p');
@@ -125,7 +128,7 @@ termInput.addEventListener('keydown', e => {
         break;
       case 'neofetch':
         res.innerHTML = `<pre style="color:#a855f7">
-   /\_/\    WebOS 2.0 Pro x86_64
+   /\\_/\\    WebOS 2.0 Pro x86_64
   ( o.o )   OS: Browser Kernel v2.0
    > ^ <    Icons: Lucide SVGs
             Memory: 16GB Allocated</pre>`;
@@ -153,6 +156,30 @@ termInput.addEventListener('keydown', e => {
 });
 
 
+// Small arithmetic parser: * and / bind tighter than + and -, no eval().
+function evaluate(expression) {
+  const tokens = expression.match(/\d+\.?\d*|\.\d+|[+\-*/]/g) || [];
+  let pos = 0;
+
+  function number() {
+    let sign = 1;
+    while (tokens[pos] === '-' || tokens[pos] === '+') if (tokens[pos++] === '-') sign = -sign;
+    const value = parseFloat(tokens[pos++]);
+    if (Number.isNaN(value)) throw new Error('Expected a number');
+    return sign * value;
+  }
+  function term() {
+    let value = number();
+    while (tokens[pos] === '*' || tokens[pos] === '/') value = tokens[pos++] === '*' ? value * number() : value / number();
+    return value;
+  }
+
+  let result = term();
+  while (tokens[pos] === '+' || tokens[pos] === '-') result = tokens[pos++] === '+' ? result + term() : result - term();
+  if (pos < tokens.length || !Number.isFinite(result)) throw new Error('Invalid expression');
+  return parseFloat(result.toPrecision(12));
+}
+
 let calcVal = '0';
 function calcNum(n) {
   calcVal = calcVal === '0' ? n : calcVal + n;
@@ -162,7 +189,7 @@ function calcOp(op) { calcVal += ` ${op} `; document.getElementById('calc-displa
 function calcClear() { calcVal = '0'; document.getElementById('calc-display').textContent = '0'; }
 function calcEqual() {
   try {
-    calcVal = eval(calcVal.replace(/[^0-9+\-*/.]/g, '')).toString();
+    calcVal = String(evaluate(calcVal));
     document.getElementById('calc-display').textContent = calcVal;
   } catch {
     document.getElementById('calc-display').textContent = 'Error';
